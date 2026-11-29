@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore the Ocean</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #031b35;
+    color: white;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #041e38;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #43d9ee;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #43d9ee;
+}
+
+/* HEADER */
+.header {
+    height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    background:
+    linear-gradient(rgba(0,20,50,.45), rgba(0,20,50,.8)),
+    url("https://images.unsplash.com/photo-1530053969600-caed2596d242?w=1600");
+    background-position: center;
+    background-size: cover;
+}
+
+.header h1 {
+    font-size: clamp(40px, 7vw, 70px);
+    color: #60e5f5;
+    text-shadow: 0 0 20px #00cfff;
+}
+
+.header p {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #e0faff;
+}
+
+/* EXPLORE SECTION */
+.explore {
+    padding: 70px 8%;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.title h2 {
+    color: #43d9ee;
+    font-size: 38px;
+}
+
+.title p {
+    margin-top: 10px;
+    color: #b5dbe8;
+}
+
+/* CARDS */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #082e4d;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .4s;
+    border: 1px solid #14516b;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 10px 30px #00bcd455;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 22px;
+}
+
+.card-content h3 {
+    color: #56deee;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.card-content p {
+    color: #c5e1ed;
+    line-height: 1.6;
+}
+
+.card-content button {
+    margin-top: 18px;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #1bc4db;
+    color: #031b35;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.card-content button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+/* FACT SECTION */
+.fact {
+    background: linear-gradient(120deg, #06476a, #031b35);
+    padding: 65px 10%;
+    text-align: center;
+}
+
+.fact h2 {
+    font-size: 32px;
+    color: #5be5f5;
+    margin-bottom: 15px;
+}
+
+.fact p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    color: #d1edf5;
+}
+
+/* FOOTER */
+footer {
+    background: #011326;
+    padding: 25px;
+    text-align: center;
+    color: #9cc7d9;
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-content {
+    background: #073454;
+    padding: 35px;
+    max-width: 450px;
+    width: 100%;
+    border-radius: 18px;
+    text-align: center;
+    border: 1px solid #43d9ee;
+}
+
+.modal-content h2 {
+    color: #43d9ee;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    line-height: 1.7;
+    color: #d1edf5;
+}
+
+.close {
+    margin-top: 20px;
+    padding: 10px 25px;
+    border: none;
+    background: #1bc4db;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media(max-width: 600px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    .explore {
+        padding: 50px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">🌊 OCEAN</div>
+    <div>
+        <a href="frontend.html">Home</a>
+        <a href="explore.html">Explore</a>
+        <a href="facts.html">Facts</a>
+    </div>
+</nav>
+
+<!-- HEADER -->
+<header class="header" id="home">
+    <div>
+        <h1>Explore the Ocean with Me</h1>
+        <p>TARA NA!</p>
+    </div>
+</header>
+
+<!-- EXPLORE -->
+<section class="explore" id="explore">
+
+    <div class="title">
+        <h2>Underwater Discoveries</h2>
+        <p>Explore the beautiful world hidden beneath the waves.</p>
+    </div>
+
+    <div class="container">
+
+        <!-- CARD 1 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=700" alt="Coral reef">
+            <div class="card-content">
+                <h3>🐠 Coral Reefs</h3>
+                <p>Discover colorful coral reefs that provide shelter for thousands of marine species.</p>
+                <button onclick="showInfo('Coral Reefs', 'Coral reefs are underwater ecosystems built by tiny animals called coral polyps. They provide food and shelter for many marine creatures.')">Explore More</button>
+            </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?w=700" alt="Sea turtle">
+            <div class="card-content">
+                <h3>🐢 Sea Turtles</h3>
+                <p>Meet amazing sea turtles that travel through the vast blue ocean.</p>
+                <button onclick="showInfo('Sea Turtles', 'Sea turtles are ancient marine reptiles. They travel long distances across oceans and play important roles in marine ecosystems.')">Explore More</button>
+            </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?w=700" alt="Whale">
+            <div class="card-content">
+                <h3>🐋 Whales</h3>
+                <p>Learn about the giant creatures that roam the deepest parts of the ocean.</p>
+                <button onclick="showInfo('Whales', 'Whales are marine mammals that breathe air through blowholes. Some species communicate using complex underwater sounds.')">Explore More</button>
+            </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700" alt="Ocean waves">
+            <div class="card-content">
+                <h3>🌊 Ocean Waves</h3>
+                <p>Experience the beauty and power of waves moving across the ocean.</p>
+                <button onclick="showInfo('Ocean Waves', 'Most ocean waves are created by wind blowing across the surface of the water. Waves transfer energy across the sea.')">Explore More</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- FACTS -->
+<section class="fact" id="facts">
+    <h2>🌎 Amazing Ocean Facts</h2>
+    <p>
+        The ocean covers approximately 71% of Earth's surface.
+        It is home to an incredible diversity of life, helps
+        regulate our climate, and produces a significant portion
+        of the oxygen we breathe. Protecting our oceans means
+        protecting our planet.
+    </p>
+</section>
+
+<!-- MODAL -->
+<div class="modal" id="infoModal">
+    <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <button class="close" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Ocean Explorer | Discover • Explore • Protect 🌊</p>
+</footer>
+
+<script>
+function showInfo(title, description) {
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("modalText").innerText = description;
+    document.getElementById("infoModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("infoModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("infoModal");
+
+    if (event.target === modal) {
+        closeModal();
+    }
+}
+</script>
+
+</body>
+</html>

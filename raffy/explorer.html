@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffb6c1, #ffe4e9, #ffccd5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+    color: #a41645;
+}
+
+.container {
+    background: rgba(255,255,255,0.85);
+    padding: 40px 25px;
+    border-radius: 25px;
+    width: 90%;
+    max-width: 430px;
+    box-shadow: 0 10px 35px rgba(180,0,70,0.2);
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d79;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background: #e6004c;
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    animation: fade 1s;
+}
+
+@keyframes fade {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 25px;
+    animation: float 7s linear infinite;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.signature {
+    font-style: italic;
+    margin-top: 20px;
+    color: #d6336c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="heart">❤️</div>
+
+    <h1>Happy Valentine's Day!</h1>
+
+    <h2>To My Special Someone 💗</h2>
+
+    <p>
+        Every moment with you is a beautiful memory.
+        You make my world brighter, my heart happier,
+        and my life more meaningful.
+    </p>
+
+    <p>
+        I may not be perfect, but I promise to keep
+        choosing you every single day.
+    </p>
+
+    <h2>Will You Be My Valentine? 🌹</h2>
+
+    <button onclick="showLove()">YES! ❤️</button>
+    <button onclick="noSurprise()">NO 💔</button>
+
+<div id="noMessage" style="display:none;">
+    <h1>WAIT... WHAT?! 😭💔</h1>
+    <p>
+        My heart just stopped for a second. 🥺
+        <br><br>
+        Are you really sure, my love? 🥹
+        <br><br>
+        Even if your answer is NO,
+        I'll still be grateful that I have you.
+        ❤️
+        <br><br>
+        Can I at least have one hug? 🫂
+    </p>
+
+    <button onclick="tryAgain()">Can I ask again? 🥺</button>
+</div>
+
+<script>
+function noSurprise() {
+    document.getElementById("noMessage").style.display = "block";
+}
+
+function tryAgain() {
+    document.getElementById("noMessage").innerHTML =
+    "<h1>🥹❤️</h1>" +
+    "<p>Okay, no pressure, my love. " +
+    "Your happiness matters most to me. " +
+    "Sending you the biggest virtual hug! 🫂💕</p>";
+}
+</script>
+
+    <div id="surprise">
+        <h1>YAAAAAY! 🥹❤️</h1>
+        <p>
+            I LOVE YOU SO MUCH! 💗
+            <br>
+            Thank you for being my happiness,
+            my favorite person, and my sweetest blessing.
+            <br><br>
+            Forever and always, it's you. 💍
+        </p>
+    </div>
+
+    <div class="signature">
+        Made with all my love ❤️
+    </div>
+</div>
+
+<script>
+function showLove() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = ["❤️","💕","💗","💖","💘"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>

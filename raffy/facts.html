@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazing Ocean Facts</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #031b35;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #041e38;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    color: #4de3f5;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin-left: 22px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #4de3f5;
+}
+
+/* HERO */
+.hero {
+    min-height: 55vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 20px;
+    background:
+    linear-gradient(rgba(0,20,50,.6), rgba(0,20,50,.8)),
+    url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600");
+    background-position: center;
+    background-size: cover;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 65px);
+    color: #5deaff;
+    text-shadow: 0 0 20px #00bfff;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-top: 15px;
+    color: #e0faff;
+}
+
+/* FACTS */
+.facts {
+    padding: 75px 8%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.heading h2 {
+    color: #4de3f5;
+    font-size: 38px;
+}
+
+.heading p {
+    color: #b5dbe8;
+    margin-top: 12px;
+}
+
+.fact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.fact-card {
+    padding: 30px 25px;
+    background: linear-gradient(145deg, #084267, #062943);
+    border: 1px solid #16718c;
+    border-radius: 18px;
+    text-align: center;
+    transition: .4s;
+}
+
+.fact-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px #00cfff44;
+}
+
+.fact-icon {
+    font-size: 45px;
+    margin-bottom: 18px;
+}
+
+.fact-card h3 {
+    color: #5deaff;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.fact-card p {
+    color: #c9e4ed;
+    line-height: 1.7;
+}
+
+/* DID YOU KNOW */
+.did-you-know {
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(120deg, #075078, #031b35);
+}
+
+.did-you-know h2 {
+    color: #5deaff;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+#randomFact {
+    max-width: 650px;
+    margin: auto;
+    color: #e0faff;
+    font-size: 19px;
+    line-height: 1.7;
+    min-height: 65px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #32d4e9;
+    color: #031b35;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+    padding: 25px;
+    background: #011326;
+    text-align: center;
+    color: #9cc7d9;
+}
+
+/* BUBBLES */
+.bubble {
+    position: fixed;
+    bottom: -30px;
+    width: 12px;
+    height: 12px;
+    border: 1px solid #8cefff88;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 9s linear forwards;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% {
+        opacity: .7;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+@media(max-width: 600px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav a {
+        margin-left: 8px;
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .facts {
+        padding: 55px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">🌊 OCEAN</div>
+    <div>
+        <a href="frontend.html">Home</a>
+        <a href="explore.html">Facts</a>
+        <a href="#discover">Discover</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+    <div>
+        <h1>Ocean Facts</h1>
+        <p>Discover amazing secrets hidden beneath the deep blue sea.</p>
+    </div>
+</header>
+
+<!-- OCEAN FACTS -->
+<section class="facts" id="facts">
+
+    <div class="heading">
+        <h2>🌎 Amazing Ocean Facts</h2>
+        <p>Learn something new about our beautiful blue planet!</p>
+    </div>
+
+    <div class="fact-container">
+
+        <div class="fact-card">
+            <div class="fact-icon">🌊</div>
+            <h3>Ocean Coverage</h3>
+            <p>The ocean covers approximately 71% of Earth's surface.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🐋</div>
+            <h3>Largest Animal</h3>
+            <p>The blue whale is the largest animal known to have ever lived on Earth.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🌍</div>
+            <h3>Five Oceans</h3>
+            <p>Earth has five recognized oceans: Pacific, Atlantic, Indian, Southern, and Arctic.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🪸</div>
+            <h3>Coral Reefs</h3>
+            <p>Coral reefs support approximately 25% of marine species.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🐙</div>
+            <h3>Intelligent Octopus</h3>
+            <p>Octopuses have three hearts, blue blood, and remarkable problem-solving abilities.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🌡️</div>
+            <h3>Climate Control</h3>
+            <p>Oceans absorb and redistribute heat, helping regulate Earth's climate.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🐢</div>
+            <h3>Sea Turtles</h3>
+            <p>Some sea turtles can travel thousands of kilometers between feeding and nesting areas.</p>
+        </div>
+
+        <div class="fact-card">
+            <div class="fact-icon">🔵</div>
+            <h3>Deep Ocean</h3>
+            <p>The deepest known ocean point is Challenger Deep in the Mariana Trench.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- RANDOM FACT -->
+<section class="did-you-know" id="discover">
+    <h2>🐬 Did You Know?</h2>
+
+    <p id="randomFact">
+        Dolphins use sounds and echolocation to navigate and find food underwater!
+    </p>
+
+    <button onclick="newFact()">Discover Another Fact ✨</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Ocean Explorer | Learn • Discover • Protect 🌊</p>
+</footer>
+
+<script>
+
+// RANDOM OCEAN FACTS
+const oceanFacts = [
+    "Dolphins use echolocation to locate objects and prey underwater!",
+    "The Pacific Ocean is the largest and deepest ocean on Earth.",
+    "Some jellyfish are capable of glowing in the dark!",
+    "Seagrass meadows provide important habitats for marine animals.",
+    "Sharks existed before trees appeared on Earth!",
+    "The ocean produces roughly half of the oxygen generated by Earth's natural systems.",
+    "Some deep-sea creatures produce their own light through bioluminescence.",
+    "Sea otters sometimes hold hands while resting so they do not drift apart.",
+    "The ocean contains underwater mountains and volcanoes!",
+    "A group of fish swimming together is called a school."
+];
+
+function newFact() {
+    const random = Math.floor(Math.random() * oceanFacts.length);
+
+    document.getElementById("randomFact").innerText =
+        oceanFacts[random];
+}
+
+// FLOATING BUBBLES
+function createBubble() {
+    const bubble = document.createElement("div");
+
+    bubble.className = "bubble";
+    bubble.style.left = Math.random() * 100 + "vw";
+
+    let size = Math.random() * 15 + 5;
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+
+    bubble.style.animationDuration =
+        (Math.random() * 5 + 6) + "s";
+
+    document.body.appendChild(bubble);
+
+    setTimeout(() => bubble.remove(), 11000);
+}
+
+setInterval(createBubble, 500);
+
+</script>
+
+</body>
+</html>

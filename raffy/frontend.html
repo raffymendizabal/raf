@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean Blue | Explore the Deep</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #031b35;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: rgba(2, 30, 56, 0.85);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #55d6e8;
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #55d6e8;
+}
+
+/* HERO */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 8% 80px;
+    background:
+      linear-gradient(90deg, rgba(1,20,43,.9), rgba(0,80,130,.3)),
+      url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=85');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #55d6e8;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #d0eaf3;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: #19bcd1;
+    color: #031b35;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+/* SECTION */
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 40px;
+    color: #55d6e8;
+}
+
+.section-title p {
+    color: #b7d9e8;
+    margin-top: 12px;
+}
+
+/* CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #082d4b;
+    border: 1px solid rgba(85,214,232,.2);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,200,255,.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 24px;
+}
+
+.card h3 {
+    color: #55d6e8;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #c3dce8;
+    line-height: 1.6;
+}
+
+/* ABOUT */
+.about {
+    background: #062943;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: 20px auto;
+    line-height: 1.9;
+    color: #c3dce8;
+}
+
+/* FOOTER */
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #011326;
+    color: #8cb9ce;
+}
+
+/* BUBBLES */
+.bubble {
+    position: fixed;
+    bottom: -50px;
+    width: 15px;
+    height: 15px;
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: rise 9s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    20% { opacity: .7; }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+@media(max-width: 650px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav ul {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero {
+        padding-left: 6%;
+    }
+
+    section {
+        padding: 70px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🌊 OCEAN BLUE</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="#about">About</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+    <div class="hero-content">
+        <h1>Discover the <span>Deep Blue</span></h1>
+        <p>
+            Dive into the beauty of our oceans.
+            Explore mysterious underwater worlds,
+            breathtaking marine life, and the wonders
+            hidden beneath the waves.
+        </p>
+        <a href="explorer.html" class="btn">Explore Now →</a>
+    </div>
+</header>
+
+<!-- EXPLORE -->
+<section id="explore">
+    <div class="section-title">
+        <h2>Explore the Ocean</h2>
+        <p>Discover the wonders beneath the waves.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=700" alt="Coral reef">
+            <div class="card-content">
+                <h3>Coral Reefs</h3>
+                <p>Explore colorful underwater ecosystems filled with amazing marine life.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1530053969600-caed2596d242?w=700" alt="Sea turtle">
+            <div class="card-content">
+                <h3>Marine Life</h3>
+                <p>Meet fascinating sea creatures living in the mysterious blue ocean.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518467166778-b88f373ffec7?w=700" alt="Ocean waves">
+            <div class="card-content">
+                <h3>Ocean Waves</h3>
+                <p>Experience the peaceful beauty and endless movement of the sea.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>Protect Our Oceans</h2>
+    </div>
+
+    <p>
+        The ocean is home to millions of species and plays
+        an important role in maintaining life on Earth.
+        Let's work together to protect marine ecosystems,
+        reduce plastic pollution, and preserve the beauty
+        of our blue planet for future generations.
+    </p>
+
+    <a href="#home" class="btn">Back to Top ↑</a>
+</section>
+
+<footer>
+    <p>© 2026 Ocean Blue | Explore • Discover • Protect 🌊</p>
+</footer>
+
+<script>
+// Create floating ocean bubbles
+function createBubble() {
+    const bubble = document.createElement("div");
+    bubble.classList.add("bubble");
+
+    bubble.style.left = Math.random() * 100 + "vw";
+    bubble.style.width = bubble.style.height =
+        (Math.random() * 15 + 5) + "px";
+
+    bubble.style.animationDuration =
+        (Math.random() * 6 + 5) + "s";
+
+    document.body.appendChild(bubble);
+
+    setTimeout(() => bubble.remove(), 11000);
+}
+
+setInterval(createBubble, 500);
+</script>
+
+</body>
+</html>
